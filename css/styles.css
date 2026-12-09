@@ -1,0 +1,218 @@
+/* =====================================================
+   PORTFOLIO DE FRANCISCO · Información y Documentación
+   Concepto visual: la FICHA CATALOGRÁFICA de biblioteca
+   (papel crema, tinta negra, sello rojo, signaturas en mono)
+   ===================================================== */
+
+/* 1. Transición suave entre páginas (Chrome/Edge/Safari modernos) */
+@view-transition { navigation: auto; }
+
+/* 2. VARIABLES: cambiar aquí cambia toda la web */
+:root{
+  --paper:#efe8d8;      /* fondo */
+  --card:#fbf7ec;       /* color de las fichas */
+  --ink:#1a1612;        /* texto y bordes */
+  --muted:#5d554a;      /* texto secundario */
+  --red:#c8381f;        /* acento: sello rojo */
+  --green:#1f3d36;      /* acento secundario: verde biblioteca */
+  --display:'Fraunces',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Inter',system-ui,sans-serif;
+  --shadow:6px 6px 0 var(--ink);
+}
+
+/* 3. BASE */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;
+  background-image:repeating-linear-gradient(transparent 0 39px,rgba(26,22,18,.05) 39px 40px);
+  overflow-x:hidden;
+}
+a{color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+section{padding:clamp(3rem,8vw,6rem) 0}
+
+/* 4. BARRA DE PROGRESO (animación ligada al scroll, solo CSS) */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:100;
+  animation:progress linear both;animation-timeline:scroll(root)}
+@keyframes progress{to{transform:scaleX(1)}}
+
+/* 5. CABECERA / NAVEGACIÓN */
+.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
+.brand{font-family:var(--display);font-weight:900;font-size:1.7rem;text-decoration:none;letter-spacing:-.03em}
+.brand span{color:var(--red)}
+.top nav{display:flex;gap:1.3rem;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;white-space:nowrap;
+  position:relative;padding:.3rem 0}
+.top nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.top nav a:hover::after,.top nav a[aria-current="page"]::after{transform:scaleX(1)}
+.top nav a[aria-current="page"]{color:var(--red)}
+
+/* 6. PORTADA */
+.hero{padding-top:clamp(2.5rem,7vw,5rem);position:relative}
+.hero .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:center}
+@media(max-width:860px){.hero .grid2{grid-template-columns:1fr}}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spacing:-.04em;margin:1rem 0 1.5rem}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l b{display:block;font-weight:inherit;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2) b{animation-delay:.15s;font-style:italic;font-weight:400;color:var(--red)}
+.hero h1 .l:nth-child(3) b{animation-delay:.3s}
+@keyframes up{to{transform:none}}
+
+/* Máquina de escribir: se revela con clip-path en pasos */
+.type{font-family:var(--mono);font-size:1rem;max-width:42ch;clip-path:inset(0 100% 0 0);animation:type 3s steps(44) .8s forwards}
+.type::after{content:"▍";color:var(--red);margin-left:2px;animation:blink .8s step-end infinite}
+@keyframes type{to{clip-path:inset(0 0 0 0)}}
+@keyframes blink{50%{opacity:0}}
+
+/* Sello giratorio */
+.stampbox{position:relative;display:grid;place-items:center}
+.stamp{width:min(300px,70vw);animation:spin 28s linear infinite;color:var(--red)}
+.stamp text{font-family:var(--mono);font-size:12px;letter-spacing:.1em;fill:currentColor;text-transform:uppercase}
+.stamp circle{fill:none;stroke:currentColor;stroke-width:1.5}
+.stampbox .ini{position:absolute;font-family:var(--display);font-weight:900;font-size:6rem;color:var(--ink);line-height:1}
+.stampbox .ini em{color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Cinta roja que desliza */
+.tape{background:var(--red);color:var(--paper);transform:rotate(-1.4deg);margin:2.5rem -2rem;overflow:hidden;border-block:2px solid var(--ink);padding:.7rem 0}
+.tape div{display:flex;gap:2.5rem;width:max-content;animation:tape 30s linear infinite;font-family:var(--mono);text-transform:uppercase;letter-spacing:.18em;font-size:.85rem}
+.tape span::after{content:"✱";margin-left:2.5rem}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* 7. TÍTULOS DE PÁGINA INTERIOR */
+.pagehead{padding:clamp(3rem,7vw,5.5rem) 0 1rem;position:relative}
+.pagehead .big{position:absolute;right:0;top:.5rem;font-family:var(--display);font-weight:900;font-size:clamp(7rem,22vw,17rem);line-height:.8;
+  color:transparent;-webkit-text-stroke:2px rgba(26,22,18,.18);pointer-events:none;animation:fade 1.2s both}
+@keyframes fade{from{opacity:0;transform:translateY(30px)}}
+.pagehead h1{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,7vw,5.2rem);line-height:.98;letter-spacing:-.035em;max-width:14ch;position:relative}
+.pagehead h1 em{color:var(--red);font-weight:400}
+.pagehead .lead{max-width:60ch;margin-top:1.4rem;font-size:1.12rem;color:var(--muted);position:relative}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.025em;line-height:1.05;margin-bottom:.5rem}
+h2 em{color:var(--red);font-weight:400}
+.sub{font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;display:block}
+
+/* 8. LA FICHA (componente principal) */
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem;margin-top:2.2rem}
+.ficha{background:var(--card);border:2px solid var(--ink);padding:1.5rem 1.5rem 2.6rem;position:relative;box-shadow:var(--shadow);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.ficha::after{content:"";position:absolute;bottom:.75rem;left:50%;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transform:translateX(-50%)}
+.ficha:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:11px 11px 0 var(--red)}
+.ficha .sig{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.ficha h3{font-family:var(--display);font-size:1.55rem;line-height:1.1;font-weight:700;padding:.3rem 0 .6rem;margin-bottom:.7rem;border-bottom:2px solid var(--red)}
+.ficha p{font-size:.94rem;color:var(--muted)}
+.ficha ul{list-style:none;margin-top:.8rem}
+.ficha li{font-size:.9rem;padding:.25rem 0 .25rem 1.3rem;position:relative}
+.ficha li::before{content:"→";position:absolute;left:0;color:var(--red);font-family:var(--mono)}
+.ficha.dark{background:var(--green);color:var(--paper)}
+.ficha.dark p,.ficha.dark li{color:rgba(239,232,216,.85)}
+.ficha.dark h3{border-color:var(--paper)}
+.ficha.dark .sig{color:#f3b8a8}
+.ficha.dark::after{background:var(--green);border-color:var(--paper)}
+
+/* 9. CAJONES DE LA PORTADA (enlaces a las páginas) */
+.cajones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;border:2px solid var(--ink);background:var(--card)}
+.cajon{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;padding:1.8rem;text-decoration:none;border:1px solid var(--ink);margin:-1px 0 0 -1px;position:relative;overflow:hidden;transition:color .35s}
+.cajon::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:0}
+.cajon:hover{color:var(--paper)}
+.cajon:hover::before{transform:none}
+.cajon>*{position:relative;z-index:1}
+.cajon .n{font-family:var(--display);font-weight:900;font-size:3.6rem;line-height:.9;color:var(--red)}
+.cajon h3{font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.cajon p{font-size:.88rem;opacity:.75;margin-top:.3rem}
+.cajon .go{font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-top:.8rem;display:block}
+.cajon:hover .go{animation:nudge .8s infinite alternate}
+@keyframes nudge{to{transform:translateX(8px)}}
+
+/* 10. CIFRAS */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:2.5rem 0}
+.cifra{padding:1.6rem 1.2rem;border-right:1px solid var(--ink)}
+.cifra:last-child{border:0}
+.cifra strong{display:block;font-family:var(--display);font-weight:900;font-size:3.2rem;line-height:1;color:var(--red)}
+.cifra span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* 11. LÍNEA DEL TIEMPO */
+.linea{margin-top:2.5rem;border-left:2px solid var(--ink)}
+.hito{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding:0 0 2.4rem 1.6rem;position:relative}
+.hito::before{content:"";position:absolute;left:-.62rem;top:.5rem;width:1rem;height:1rem;background:var(--paper);border:2px solid var(--red);transform:rotate(45deg);transition:background .3s}
+.hito:hover::before{background:var(--red)}
+.hito time{font-family:var(--display);font-weight:900;font-size:1.8rem;color:var(--red);line-height:1.1}
+.hito h3{font-family:var(--display);font-size:1.35rem;line-height:1.15;margin-bottom:.25rem}
+.hito p{color:var(--muted);max-width:62ch;font-size:.95rem}
+@media(max-width:640px){.hito{grid-template-columns:1fr;gap:.2rem}}
+
+/* 12. CADENA DOCUMENTAL */
+.cadena{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2.4rem;margin-top:2.5rem;counter-reset:fase}
+.fase{background:var(--card);border:2px solid var(--ink);padding:1.5rem;position:relative;counter-increment:fase;box-shadow:var(--shadow)}
+.fase::before{content:"0" counter(fase);font-family:var(--display);font-weight:900;font-size:4rem;line-height:1;color:var(--red);display:block}
+.fase h3{font-family:var(--display);font-size:1.6rem;margin:.2rem 0 .5rem}
+.fase p{font-size:.9rem;color:var(--muted)}
+.fase:not(:last-child)::after{content:"→";position:absolute;right:-1.9rem;top:50%;font-family:var(--mono);font-size:1.6rem;color:var(--red);animation:nudge .9s infinite alternate}
+@media(max-width:700px){.fase:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-2.2rem}}
+
+/* 13. TABLA COMPARATIVA */
+.tabla{width:100%;border-collapse:collapse;margin-top:2rem;background:var(--card);border:2px solid var(--ink);font-size:.92rem}
+.tabla th{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;background:var(--ink);color:var(--paper);text-align:left;padding:.9rem 1rem}
+.tabla td{padding:.9rem 1rem;border-top:1px solid var(--ink);vertical-align:top}
+.tabla td:first-child{font-family:var(--display);font-weight:700;color:var(--red)}
+.scroll-x{overflow-x:auto}
+
+/* 14. ETIQUETAS */
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tag{font-family:var(--mono);font-size:.74rem;border:1.5px solid var(--ink);padding:.3rem .8rem;background:var(--card);transition:.25s}
+.tag:hover{background:var(--red);color:var(--paper);border-color:var(--red);transform:rotate(-2deg) scale(1.05)}
+
+/* 15. GRÁFICO DE BARRAS (solo CSS) */
+.bars{margin-top:2rem;background:var(--card);border:2px solid var(--ink);padding:1.5rem;box-shadow:var(--shadow)}
+.bar{display:grid;grid-template-columns:8.5rem 1fr 4.2rem;gap:1rem;align-items:center;padding:.4rem 0;font-family:var(--mono);font-size:.78rem}
+.bar i{display:block;height:16px;background:var(--red);width:var(--w);transform-origin:left;animation:fill 1.4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.1s)}
+.bar.g i{background:var(--green)}
+.bar b{text-align:right;font-weight:500}
+@keyframes fill{from{transform:scaleX(0)}}
+@media(max-width:560px){.bar{grid-template-columns:6rem 1fr 3.2rem;font-size:.68rem}}
+
+/* 16. EVOLUCIÓN WEB */
+.webs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-top:2.2rem}
+.webs .ficha .v{font-family:var(--display);font-weight:900;font-size:5rem;line-height:.9;color:var(--red)}
+.meter{height:10px;border:2px solid var(--ink);margin:.8rem 0;background:var(--paper)}
+.meter i{display:block;height:100%;background:var(--ink);width:var(--w);transform-origin:left;animation:fill 1.6s cubic-bezier(.2,.8,.2,1) both}
+
+/* 17. CITA */
+.cita{background:var(--ink);color:var(--paper);padding:clamp(3rem,8vw,6rem) 0;text-align:center}
+.cita blockquote{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.7rem,4vw,3rem);line-height:1.2;max-width:22em;margin:0 auto}
+.cita blockquote::before{content:"“";display:block;font-size:6rem;line-height:.6;color:var(--red);font-style:normal}
+.cita cite{display:block;margin-top:1.5rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#f3b8a8;font-style:normal}
+
+/* 18. NAVEGACIÓN ANTERIOR / SIGUIENTE */
+.pager{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:2rem}
+.pager a{padding:2rem clamp(1rem,4vw,2.5rem);text-decoration:none;font-family:var(--display);font-size:clamp(1.3rem,3vw,2rem);font-weight:700;transition:.3s}
+.pager a small{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:400}
+.pager a:hover{background:var(--red);color:var(--paper)}
+.pager a:hover small{color:var(--paper)}
+.pager a:last-child{text-align:right;border-left:2px solid var(--ink)}
+
+/* 19. PIE */
+footer{background:var(--ink);color:var(--paper);padding:3.5rem 0 2rem}
+footer .name{font-family:var(--display);font-weight:900;font-size:clamp(3.5rem,14vw,11rem);line-height:.85;letter-spacing:-.05em}
+footer .name em{color:var(--red);font-weight:400}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;margin-top:2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+footer .row a{text-decoration:none;margin-right:1rem}
+footer .row a:hover{color:var(--red)}
+footer .src{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.78rem;opacity:.65;max-width:75ch;margin-top:1.5rem;line-height:1.7}
+
+/* 20. REVELAR AL HACER SCROLL (solo CSS; si no hay soporte, se ve normal) */
+@supports (animation-timeline:view()){
+  .reveal{opacity:0;transform:translateY(40px);animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes reveal{to{opacity:1;transform:none}}
+}
+
+/* 21. ACCESIBILIDAD: respetar a quien desactiva animaciones */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .l b{transform:none}.type{clip-path:none}.reveal{opacity:1;transform:none}.bar i,.meter i{transform:none}
+}
